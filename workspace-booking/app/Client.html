@@ -187,14 +187,14 @@ async function load() {
   el('service').textContent=item.name;el('mode').textContent=remote?'Remote Tech Help · Google Meet':'In-home service';
   el('price').textContent='$'+item.price+(remote?' · Up to 60 minutes':'')+' · Pay after '+(remote?'the session':'your visit');
   el('terms').textContent=remote ? item.terms.split('Pay after the session. ').at(-1) : item.terms;
-  el('policy').textContent=remote && item.id!=='remote-help'
+  el('policy').textContent=remote && ['remote-fix','remote-improve'].includes(item.id)
     ? (item.id==='remote-fix'?'No charge if I can’t fix it or explain the issue and give you a clear next step.':'No charge if I can’t make the agreed improvement or give you a useful plan.')
     : (/unresolved/i.test(item.terms)?'The visit fee applies even if the issue remains unresolved.':'');
   el('policy').hidden=!el('policy').textContent;
   el('required-mark').hidden=!remote;
   el('limits').textContent=[item.included?.replaceAll('|',', '),item.exclusions,item.prep,item.cities].filter(Boolean).join(' ');
   el('when').textContent=remote?'Choose a date and time':'Choose an arrival time';
-  el('question').textContent=remote?'What would you like help fixing or improving?':'Anything else Kyle should know? (optional)';
+  el('question').textContent=item.id==='remote-issue'?'What’s not working?':remote?'What would you like help fixing or improving?':'Anything else Kyle should know? (optional)';
   el('local').hidden=remote;el('guests').hidden=!remote;
   for(const input of el('local').querySelectorAll('input')) input.required=!remote;
   el('intake').elements.notes.required=remote;
@@ -254,12 +254,12 @@ function updateCategoryLink(id) {
     [/^1\/[1-7]$/, 'smart-home', 'smart home'],
     [/^2\/[0-2]$/, 'wifi-networking', 'Wi-Fi & network'],
     [/^3\/0$/, 'phone-tablet-setup', 'mobile devices'],
-    [/^remote-(fix|improve|help)$/, 'remote-tech-help', 'remote tech help'],
+    [/^remote-(fix|improve|help|issue)$/, '', 'remote computer help'],
   ];
   const category = categories.find(([pattern]) => pattern.test(id));
   if (category) {
     const [, path, label] = category;
-    el('back').href = 'https://www.serviceboost.co/' + path;
+    el('back').href = window.SERVICE_BOOST_WORKSPACE_BOOKING ? '/' + path : 'https://www.serviceboost.co/' + path;
     el('back').textContent = '‹ Back to ' + label;
   }
 }

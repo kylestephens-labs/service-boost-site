@@ -17,6 +17,13 @@ const records = vm.runInContext(`tasks.flatMap((rows, category) => rows.flatMap(
 // Preserve existing IDs for appointment management links.
 records.push(...[
   {
+    "id": "remote-issue",
+    "kind": "remote",
+    "name": "Remote Computer Help",
+    "price": 149,
+    "terms": "I’ll confirm the issue is a fit for remote help before we meet by video. Pay after the session for the agreed outcome, or for a specific diagnosis and actionable next step we agree is useful. No charge for inconclusive troubleshooting. I’ll ask before sharing your screen or using temporary access."
+  },
+  {
     "id": "remote-fix",
     "kind": "remote",
     "name": "Fix a problem",

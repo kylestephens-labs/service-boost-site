@@ -203,6 +203,13 @@ const CATALOG = {
     "cities": "Walnut Creek, Pleasant Hill, Concord, Lafayette, Orinda, Moraga, Alamo, Danville, Martinez, Clayton, San Ramon",
     "attribution": "service-3-0"
   },
+  "remote-issue": {
+    "id": "remote-issue",
+    "kind": "remote",
+    "name": "Remote Computer Help",
+    "price": 149,
+    "terms": "I’ll confirm the issue is a fit for remote help before we meet by video. Pay after the session for the agreed outcome, or for a specific diagnosis and actionable next step we agree is useful. No charge for inconclusive troubleshooting. I’ll ask before sharing your screen or using temporary access."
+  },
   "remote-fix": {
     "id": "remote-fix",
     "kind": "remote",

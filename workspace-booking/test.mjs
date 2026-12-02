@@ -18,6 +18,8 @@ function run(code,context=runtime()){
 test('hosted catalog matches the shipping menu including inquiry exclusions',()=>{
   assert.equal(execFileSync('node',[new URL('catalog.mjs',import.meta.url).pathname],{encoding:'utf8'}),catalog);
   assert.equal(run("service_('0/2').price"),229);
+  assert.equal(run("service_('remote-issue').price"),149);
+  assert.equal(run("service_('remote-help').price"),99.99);
   assert.equal(run("service_('remote-improve').price"),99.99);
   for (const [id,name] of Object.entries({
     '1/5':'Video Doorbell', '1/6':'Smart Thermostat', '1/7':'Smart Garage Controller',

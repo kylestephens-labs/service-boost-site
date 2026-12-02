@@ -10,7 +10,7 @@ function updateServiceShortcut() {
 }
 
 document.addEventListener("click", event => {
-  if (!event.target.closest('#hero-service-cta, a[href="/#services"]')) return;
+  if (!event.target.closest('#hero-service-cta, a[href="/local#services"]')) return;
   const services = document.getElementById("services");
   if (!services) return;
   event.preventDefault();

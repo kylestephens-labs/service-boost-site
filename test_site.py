@@ -17,7 +17,7 @@ INDUSTRY_CONCEPTS = ['restaurant.html', 'dental.html', 'contractor.html', 'real-
 CONCEPTS = ['landscape.html', 'salon.html'] + AUTO_CONCEPTS + INDUSTRY_CONCEPTS
 SERVICE_ROUTES = ['/computer-troubleshooting', '/printer-setup', '/wifi-networking', '/smart-home', '/phone-tablet-setup']
 SERVICE_PAGES = [path[1:] + '.html' for path in SERVICE_ROUTES]
-PRODUCTION = ['index.html', 'request-help.html', 'web-design.html', 'partners.html',
+PRODUCTION = ['index.html', 'local.html', 'request-help.html', 'web-design.html', 'partners.html',
               'partner-report.html', 'partner-inquiry.html'] + SERVICE_PAGES
 
 
@@ -40,15 +40,18 @@ class SiteContracts(unittest.TestCase):
 
     def test_remote_booking_uses_one_dedicated_event(self):
         build = [sys.executable, str(ROOT / 'build-site.py')]
-        event = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1YGjxU07QopqQD3lVF_FXvTcLO-c_wwSr9hLQmYWThfhECgf8YynI373UfHfIII8RyaP2XQGBo'
-        subprocess.run(build, check=True)
-        nodes = Page('public-site/remote-tech-help.html').nodes
+        env = {**os.environ, 'VERCEL_ENV': 'production'}
+        subprocess.run(build, env=env, check=True)
+        nodes = Page('index.html').nodes
         self.assertEqual([a['href'] for tag, a in nodes if a.get('class') == 'primary'],
-                         [event + '?utm_source=serviceboost&utm_content=remote-help'])
+                         ['/schedule?service=remote-issue'])
+        redirects = json.loads((ROOT / 'vercel.json').read_text())['redirects']
+        self.assertIn({'source': '/remote-tech-help', 'destination': '/', 'permanent': True}, redirects)
+        self.assertFalse((ROOT / 'public-site/remote-tech-help.html').exists())
         self.assertFalse(any(tag in ('dialog', 'form') for tag, _ in nodes))
 
     def test_tech_home_links_to_dedicated_intake_and_direct_contact(self):
-        page = Page('index.html')
+        page = Page('local.html')
         services = ['computer', 'mobile', 'smart-home', 'wifi', 'workspace', 'printer']
         self.assertTrue(any(a.get('id') == 'app' for _, a in page.nodes))
         self.assertEqual([a['src'] for t, a in page.nodes if t == 'script' and 'src' in a],
@@ -70,6 +73,7 @@ class SiteContracts(unittest.TestCase):
     def test_both_offerings_have_correct_canonical_and_public_assets(self):
         subprocess.run([sys.executable, str(ROOT / 'build-site.py')], check=True)
         for filename, url in [('index.html', 'https://www.serviceboost.co/'),
+                              ('local.html', 'https://www.serviceboost.co/local'),
                               ('request-help.html', 'https://www.serviceboost.co/request-help'),
                               ('web-design.html', 'https://www.serviceboost.co/web-design'),
                               ('partners.html', 'https://www.serviceboost.co/partners')]:
@@ -92,7 +96,7 @@ class SiteContracts(unittest.TestCase):
         sitemap = ElementTree.parse(public / 'sitemap.xml')
         urls = [node.text for node in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
         self.assertEqual(urls, ['https://www.serviceboost.co' + path
-                                for path in ['/', '/web-design', '/partners'] + SERVICE_ROUTES + ['/remote-tech-help']])
+                                for path in ['/', '/web-design', '/partners'] + SERVICE_ROUTES + ['/local']])
         for filename in ['index.html', 'web-design.html'] + SERVICE_PAGES:
             self.assertFalse(any(a.get('name') == 'robots' and 'noindex' in a.get('content', '')
                                  for _, a in Page('public-site/' + filename).nodes))
@@ -102,31 +106,31 @@ class SiteContracts(unittest.TestCase):
                                 for _, a in Page('public-site/' + filename).nodes))
 
     def test_service_pages_are_crawlable_and_link_to_existing_customer_flows(self):
-        home = Page('index.html')
+        home = Page('local.html')
         self.assertEqual([a['href'] for tag, a in home.nodes if tag == 'a' and a.get('class') == 'card'],
-                         ['/computer-troubleshooting', '/smart-home', '/wifi-networking', '/phone-tablet-setup', '/remote-tech-help'])
+                         ['/computer-troubleshooting', '/smart-home', '/wifi-networking', '/phone-tablet-setup'])
         self.assertIn('/printer-setup', [a.get('href') for tag, a in home.nodes if tag == 'a'])
         expected = {
             '/computer-troubleshooting': (
-                'computer', ['/#book/0/2', '/#book/0/4', '/#book/0/5', '/#book/0/0', '/#book/0/3', '/request-help'],
+                'computer', ['/local#book/0/2', '/local#book/0/4', '/local#book/0/5', '/local#book/0/0', '/local#book/0/3', '/request-help'],
                 ['$229', 'even if the issue remains unresolved', 'Parts, hardware repairs, data recovery',
                  'Make sure you can access the computer', 'Request a quote'],
             ),
             '/printer-setup': (
-                'printer', ['/#book/0/1'],
+                'printer', ['/local#book/0/1'],
                 ['$229', 'even if the issue remains unresolved', 'up to two computers', 'Ink, hardware repairs and network repairs'],
             ),
             '/wifi-networking': (
-                'wifi', ['/#book/2/0', '/#book/2/1', '/#book/2/2'],
+                'wifi', ['/local#book/2/0', '/local#book/2/1', '/local#book/2/2'],
                 ['$249', 'existing internet line', 'Confirm internet service is active and the modem is accessible',
                  'qualifications and permits', 'which devices have connection problems'],
             ),
             '/phone-tablet-setup': (
-                'mobile', ['/#book/3/0'], ['$199', 'Connect one phone or tablet to Wi-Fi',
+                'mobile', ['/local#book/3/0'], ['$199', 'Connect one phone or tablet to Wi-Fi',
                                           'Carrier activation, account recovery and data transfer'],
             ),
             '/smart-home': (
-                'smart-home', ['/#book/1/5', '/#book/1/6', '/#book/1/7', '/#book/1/4'],
+                'smart-home', ['/local#book/1/5', '/local#book/1/6', '/local#book/1/7', '/local#book/1/4'],
                 ['$249', 'checks compatibility and scope',
                  'New wiring and electrical work', 'his findings and next steps'],
             ),
@@ -153,7 +157,7 @@ class SiteContracts(unittest.TestCase):
                 self.assertNotIn('class="visit-menu-terms"', content)
                 service, actions, terms = expected[route]
                 links = [a['href'] for tag, a in page.nodes if tag == 'a' and 'href' in a]
-                self.assertIn('/#services', links)
+                self.assertIn('/local#services', links)
                 self.assertEqual(links.count('/request-help?service=' + service), 2)
                 self.assertEqual(set(links).intersection(SERVICE_ROUTES),
                                  {'/printer-setup'} if service == 'computer' else set())
@@ -182,7 +186,7 @@ class SiteContracts(unittest.TestCase):
         self.assertEqual(len(set(titles)), len(SERVICE_ROUTES))
 
     def test_business_identity_markup_matches_public_contact(self):
-        source = (ROOT / 'public-site/index.html').read_text()
+        source = (ROOT / 'public-site/local.html').read_text()
         match = re.search(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)
         self.assertIsNotNone(match)
         graph = json.loads(match.group(1))['@graph']
@@ -424,7 +428,7 @@ class SiteContracts(unittest.TestCase):
             self.assertIn('/assets/icons/message-circle.svg', header)
             self.assertNotIn('Request help', header)
             self.assertNotIn('Choose a service', header)
-            self.assertEqual('class="service-shortcut"' in source, filename == 'index.html')
+            self.assertEqual('class="service-shortcut"' in source, filename == 'local.html')
             for name in ['Home', 'For IT providers', 'Call Kyle', 'Text Kyle']:
                 self.assertIn(name, header)
         self.assertTrue(all(header == headers[0] for header in headers))

@@ -1,0 +1,16 @@
+.remote main { max-width: 64rem; margin: auto; padding: 1.25rem clamp(1rem,4vw,3rem) 2rem; }
+.local-link { display: inline-block; padding: .6rem 0; margin-bottom: .5rem; color: #2046b8; font-weight: 700; }
+.offer { border: 1px solid #ced9ee; border-radius: 1.25rem; background: white; padding: clamp(1.25rem,4vw,3rem); }
+.byline { display: flex; align-items: center; gap: .8rem; }
+.byline img { border-radius: 50%; object-fit: cover; }
+.offer h1 { max-width: 19ch; font-size: clamp(2.25rem,4.5vw,3.75rem); line-height: 1.05; letter-spacing: -.045em; margin: 1.25rem 0 .75rem; }
+.remote main p, .details li { max-width: 65ch; font-size: clamp(1.1rem,1.5vw,1.25rem); line-height: 1.5; color: #415070; }
+.remote .primary { display: inline-block; padding: .9rem 1.4rem; border-radius: .6rem; background: #2449bc; color: white; text-decoration: none; font-size: 1.15rem; font-weight: 700; text-align: center; }
+.primary[aria-disabled] { background: #53647c; }
+.details { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2rem; padding: 1.5rem 0 .5rem; }
+.remote h2 { line-height: 1.2; font-size: 1.5rem; margin: .5rem 0; }
+.details p, .scope-note p { margin: .5rem 0; }
+.details ul { padding-left: 1.4rem; } .details li + li { margin-top: .5rem; }
+.scope-note { border-top: 1px solid #d5ddef; padding-top: 1rem; }
+.remote :focus-visible { outline: 3px solid #2057ed; outline-offset: 3px; }
+@media (max-width: 650px) { .details { grid-template-columns: 1fr; gap: .5rem; } .remote .primary { display: block; } }

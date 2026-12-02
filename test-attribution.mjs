@@ -278,7 +278,7 @@ test('legacy homepage arrivals keep website intake and discard unsafe query data
   function arrival(suffix) {
     const location = new URL('https://www.serviceboost.co/' + suffix);
     let destination = null;
-    location.replace = href => { destination = new URL(href); };
+    location.replace = href => { destination = new URL(href, location); };
     vm.runInNewContext(techSource, {
       URL, URLSearchParams, location, HTMLDialogElement: class {},
       window: { addEventListener() {} },
@@ -298,7 +298,7 @@ test('legacy homepage arrivals keep website intake and discard unsafe query data
     assert.equal(legacy.search, '');
   }
   assert.equal(arrival('?concept=salon').hash, '#request');
-  for (const suffix of ['', '?concept=unknown', '#services']) {
+  for (const suffix of ['', '?concept=unknown']) {
     assert.equal(arrival(suffix), null);
   }
   for (const service of ['wifi', 'workspace', 'computer', 'printer', 'mobile', 'smart-home']) {
@@ -306,6 +306,12 @@ test('legacy homepage arrivals keep website intake and discard unsafe query data
     assert.equal(target.pathname, '/request-help');
     assert.equal(target.search, '?service=' + service);
     assert.equal(target.hash, '');
+  }
+  for (const hash of ['#services', '#book/2/0', '#device/1/1']) {
+    const local = arrival('?utm_source=yelp' + hash);
+    assert.equal(local.pathname, '/local');
+    assert.equal(local.search, '?utm_source=yelp');
+    assert.equal(local.hash, hash);
   }
   assert.equal(arrival('#tech-help').pathname, '/request-help');
 });
