@@ -4,6 +4,7 @@
 .remote .hybrid-hero p { margin: .65rem 0; max-width: 48ch; font-size: 1.2rem; }
 .remote .hybrid-hero .service-label { margin: 0 0 .4rem; font-size: 1rem; font-weight: 700; color: #214bb9; }
 .remote-owner, .remote-action { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .8rem; }
+.remote-owner { margin-top: .8rem; }
 .remote-owner img { border-radius: 50%; }
 .remote-action { margin-top: .8rem; gap: .6rem 1rem; font-size: 1.15rem; }
 .remote-action .btn[aria-disabled] { background: #53647c; }
