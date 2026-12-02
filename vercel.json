@@ -6,6 +6,7 @@
   "git": {
     "deploymentEnabled": {"codex/crawlable-service-pages": false}
   },
+  "redirects": [{"source": "/remote-tech-help", "destination": "/", "permanent": true}],
   "headers": [{
     "source": "/(.*)",
     "headers": [

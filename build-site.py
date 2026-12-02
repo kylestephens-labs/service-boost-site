@@ -19,9 +19,9 @@ output.mkdir()
 if not review_visits and os.environ.get('VERCEL_ENV') == 'production':
     key = (root / 'deploy/indexnow-key.txt').read_text().strip()
     (output / f'{key}.txt').write_text(key + '\n')
-for name in ('robots.txt', 'sitemap.xml', 'index.html', 'request-help.html', 'web-design.html', 'landscape.html', 'salon.html', 'auto-repair.html',
+for name in ('robots.txt', 'sitemap.xml', 'local.html', 'request-help.html', 'web-design.html', 'landscape.html', 'salon.html', 'auto-repair.html',
              'restaurant.html', 'dental.html', 'contractor.html', 'real-estate.html',
-             'style.css', 'homepage.css', 'concepts.css', 'auto-repair.css', 'industry-concepts.css', 'portfolio.css',
+             'style.css', 'homepage.css', 'remote.css', 'concepts.css', 'auto-repair.css', 'industry-concepts.css', 'portfolio.css',
              'tech-support.css', 'tech-request.css', 'tech-support.js', 'partners.html', 'partner-report.html',
              'partners.css', 'partners.js', 'partner-inquiry.html', 'partner-inquiry.css', 'partner-inquiry.js', 'site-header.css', 'app.js', 'site-ui.js', 'config.js', 'favicon.svg'):
     shutil.copyfile(root / name, output / name)
@@ -33,7 +33,7 @@ header = (root / 'site-header.html').read_text()
 mobile_header = (root / 'site-mobile-header.html').read_text()
 if review_visits:
     (output / 'config.js').write_text("window.SERVICE_BOOST_QUOTE_ENDPOINT = '';\nwindow.SERVICE_BOOST_BOOKING_ENABLED = false;\n")
-    home = output / 'index.html'
+    home = output / 'local.html'
     home.write_text(home.read_text().replace('<!-- preview-notice -->', '<div class="strip"><div>Review preview</div></div>')
                     .replace('</head>', '<meta name="robots" content="noindex"></head>'))
 public_booking = 'https://script.google.com/macros/s/AKfycbxzWsNXi4OajSJtV_w-hW2h41PEbsfZHoH-wdOcrPoPpVDbRtYHV2f1dT_RtkikhcCD/exec'
@@ -84,24 +84,14 @@ for slug, (title, description, service) in service_pages.items():
         inquiry=f'/request-help?service={service}',
     ))
 
-# Remote help uses the dedicated Google Meet schedule.
-remote_event = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1YGjxU07QopqQD3lVF_FXvTcLO-c_wwSr9hLQmYWThfhECgf8YynI373UfHfIII8RyaP2XQGBo'
-
-def remote_action():
-    if review_visits:
-        return 'role="link" aria-disabled="true"'
-    if workspace_booking:
-        return 'href="/schedule?service=remote-help"'
-    return f'href="{remote_event}?utm_source=serviceboost&amp;utm_content=remote-help"'
-
-remote_ready = not review_visits
-(output / 'remote-tech-help.html').write_text(Template((service_sources / 'remote-tech-help.html').read_text()).substitute(
-    remote_action=remote_action(),
-    robots='' if remote_ready else '<meta name="robots" content="noindex">',
-    status='' if remote_ready else '<p>Remote scheduling is unavailable in this preview.</p>',
+# Both offers use the existing owned scheduler. Never send preview traffic to a different offer.
+(output / 'index.html').write_text(Template((root / 'index.html').read_text()).substitute(
+    remote_action='href="/schedule?service=remote-issue"' if workspace_booking else 'role="link" aria-disabled="true"',
+    status='' if workspace_booking else '<p>Booking is unavailable in this preview.</p>',
+    robots='<meta name="robots" content="noindex">' if review_visits else '',
 ))
 
-header_routes = [('remote-tech-help.html', '/remote-tech-help'), ('index.html', '/'), ('request-help.html', '/request-help'),
+header_routes = [('index.html', '/'), ('local.html', '/local'), ('request-help.html', '/request-help'),
                     ('web-design.html', '/web-design'), ('partners.html', '/partners'),
                     ('partner-report.html', '/partner-report'), ('partner-inquiry.html', '/partners')]
 header_routes.extend((f'{slug}.html', f'/{slug}') for slug in service_pages)

@@ -18,6 +18,8 @@ function run(code,context=runtime()){
 test('hosted catalog matches the shipping menu including inquiry exclusions',()=>{
   assert.equal(execFileSync('node',[new URL('catalog.mjs',import.meta.url).pathname],{encoding:'utf8'}),catalog);
   assert.equal(run("service_('0/2').price"),229);
+  assert.equal(run("service_('remote-issue').price"),149);
+  assert.equal(run("service_('remote-help').price"),99.99);
   assert.equal(run("service_('remote-improve').price"),99.99);
   for (const [id,name] of Object.entries({
     '1/5':'Video Doorbell', '1/6':'Smart Thermostat', '1/7':'Smart Garage Controller',
@@ -85,7 +87,7 @@ function bookingFixture() {
 test('remote Meet delay is retried durably without duplicating the reservation',()=>{
   const f=bookingFixture();
   const start=f.call("candidates_({kind:'remote'},Date.now(),Date.now()+7*86400000,Date.now())[0].start");
-  const request=`reserve('remote-fix',${start},{name:'QA',email:'qa@example.invalid',notes:'example'},'12345678-1234-1234-1234-123456789012')`;
+  const request=`reserve('remote-issue',${start},{name:'QA',email:'qa@example.invalid',notes:'example'},'12345678-1234-1234-1234-123456789012')`;
   const pending=f.call(request);assert.equal(f.call('bookingStatus('+JSON.stringify(pending.token)+')').status,'pending');
   assert.equal(f.events.size,1);
   [...f.events.values()][0].hangoutLink='https://example.invalid/meet';
@@ -147,5 +149,35 @@ test('remote half-hour starts keep the Pacific weekday rules across both clock c
     for(const day of ['Mon','Thu']) assert.deepEqual(offered.get(day),evening);
     for(const day of ['Tue','Fri','Sat','Sun']) assert.deepEqual(offered.get(day),standard);
     assert.equal(offered.has('Wed'),false);
+  }
+});
+
+test('retired remote offers reject fresh reservations and retain historical pricing and availability',()=>{
+  const f=bookingFixture();
+  const month=new Date().toISOString().slice(0,7);
+  for(const id of ['remote-help','remote-fix','remote-improve']){
+    const result=f.call('availability('+JSON.stringify(id)+','+JSON.stringify(month)+')');
+    assert.equal(result.item.price,99.99);
+    assert.throws(()=>f.call(`reserve('${id}',${Date.now()},{name:'QA',email:'qa@example.invalid',notes:'fixture'},'12345678-1234-1234-1234-123456789012')`),/offer has changed/);
+  }
+  assert.equal(f.events.size,0);
+  assert.equal(f.values.size,0);
+});
+
+test('existing legacy appointments can move and cancel at their original price',()=>{
+  for(const service of ['remote-help','remote-fix','remote-improve']){
+    const f=bookingFixture(),id='a'.repeat(64);
+    const slots=f.call("candidates_({kind:'remote'},Date.now(),Date.now()+7*86400000,Date.now())");
+    const first=slots[0],next=slots.at(-1);
+    f.values.set('reservation:'+id,JSON.stringify({id,service,...first,status:'confirmed',digest:'historic'}));
+    f.events.set(id,{start:{dateTime:new Date(first.start).toISOString()},extendedProperties:{private:{requestDigest:'historic'}}});
+    const token=JSON.stringify(f.call(`manageToken_(settings_(),'${id}')`));
+    assert.equal(f.call(`moveVisit(${token},${next.start})`),true);
+    const status=f.call(`bookingStatus(${token})`);
+    assert.equal(status.service,service);
+    assert.equal(status.item.price,99.99);
+    assert.equal(status.start,next.start);
+    assert.equal(f.call(`cancelVisit(${token})`),true);
+    assert.equal(f.events.size,0);
   }
 });

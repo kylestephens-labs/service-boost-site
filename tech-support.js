@@ -16,6 +16,10 @@ function routeArrival() {
     location.replace(target.href);
     return true;
   }
+  if (/^#(?:services|book|device|fit|contact|time|checkout|done|detail|pricing|process|about|tech-faq)(?:\/|$)/.test(location.hash)) {
+    location.replace('/local' + location.search + location.hash);
+    return true;
+  }
   const service = location.hash.slice(1);
   if (Object.hasOwn(serviceIcons, service) || service === 'tech-help') {
     const target = new URL('/request-help', location.origin);

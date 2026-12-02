@@ -26,3 +26,13 @@ main{max-width:1180px}
 @media(min-width:1050px){.picker:has(#times:not([hidden])){grid-template-columns:minmax(290px,1.45fr) minmax(185px,1fr)}}
 @media(max-width:720px){.layout{grid-template-columns:1fr}.date-column{max-width:100%}.picker{gap:8px}aside h1{font-size:26px}aside p{margin:6px 0}aside #policy{line-height:1.35}aside summary{font-size:16px;min-height:36px;padding-top:6px}.timezone select{width:100%}#times-title{margin-top:20px}}
 @media(max-width:420px){.time-row:has(#continue){flex-direction:column;gap:3px}.time-row:has(#continue) button{width:100%}}
+
+/* The single-issue remote offer uses a compact summary throughout booking. */
+.remote-issue main{max-width:944px}
+.remote-issue .layout{display:block}
+.remote-issue aside{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:12px 20px;border:0;border-bottom:1px solid #d6dfef}
+.remote-issue aside h1,.remote-issue #price{margin:0;font-size:18px}
+.remote-issue aside .owner,.remote-issue #mode,.remote-issue #scope{display:none}
+.remote-issue #intake,.remote-issue #receipt{max-width:640px}
+#charge-rule{background:#eff4ff;border-radius:9px;padding:12px 16px;font-size:17px}
+@media(max-width:420px){.remote-issue main{padding-inline:8px}.remote-issue .layout section,.remote-issue aside{padding:12px}}

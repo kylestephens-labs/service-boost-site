@@ -33,7 +33,7 @@ test("service shortcut focuses the heading and honors the user's motion preferen
 
 // Exercise route guards with no network, storage, SMTP or payment adapter.
 function planner(globals = {}) {
-  const homepage = readFileSync(new URL("./index.html", import.meta.url), "utf8");
+  const homepage = readFileSync(new URL("./local.html", import.meta.url), "utf8");
   const main = { innerHTML: homepage.match(/<main id="app">([\s\S]*?)<\/main>/)[1] };
   const ctx = vm.createContext({
     URL, window: { SERVICE_BOOST_BOOKING_ENABLED: false }, ...globals,
@@ -122,12 +122,12 @@ test("legacy homepage sections have a rendered scroll target", () => {
   }
 });
 
-test("home links to four local categories and remote help", () => {
+test("home links to four local categories", () => {
   const {visit} = planner();
   const home = visit("#home");
-  assert.equal((home.match(/class="card"/g) || []).length, 5);
+  assert.equal((home.match(/class="card"/g) || []).length, 4);
   assert.deepEqual([...home.matchAll(/<a class="card" href="([^"]+)"/g)].map(match => match[1]),
-    ["/computer-troubleshooting", "/smart-home", "/wifi-networking", "/phone-tablet-setup", "/remote-tech-help"]);
+    ["/computer-troubleshooting", "/smart-home", "/wifi-networking", "/phone-tablet-setup"]);
   assert.doesNotMatch(home, /\$\d/);
   assert.doesNotMatch(home, /Fixed-price services · Pay after your visit/);
   for (const [category, price] of [229,249,249,199].entries()) {
