@@ -429,7 +429,7 @@ class SiteContracts(unittest.TestCase):
             self.assertNotIn('Request help', header)
             self.assertNotIn('Choose a service', header)
             self.assertEqual('class="service-shortcut"' in source, filename == 'local.html')
-            for name in ['Home', 'For IT providers', 'Call Kyle', 'Text Kyle']:
+            for name in ['Remote', 'For IT providers', 'Call Kyle', 'Text Kyle']:
                 self.assertIn(name, header)
         self.assertTrue(all(header == headers[0] for header in headers))
         for filename in CONCEPTS:
