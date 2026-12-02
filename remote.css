@@ -1,22 +1,6 @@
-.remote main { max-width: 60rem; min-height: 0; margin-inline: auto; padding-block: 0; }
-.remote .hybrid-hero { padding: clamp(1.2rem, 2.5vw, 2rem) 0 1.25rem; }
-.remote .hybrid-hero h1 { max-width: 21ch; font-size: clamp(2.35rem, 5.2vw, 4rem); }
-.remote .hybrid-hero p { margin: .65rem 0; max-width: 48ch; font-size: 1.2rem; }
-.remote .hybrid-hero .service-label { margin: 0 0 .4rem; font-size: 1rem; font-weight: 700; color: #214bb9; }
-.remote-owner, .remote-action { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .8rem; }
-.remote-owner { margin-top: .8rem; }
-.remote-owner img { border-radius: 50%; }
-.remote-action { margin-top: .8rem; gap: .6rem 1rem; font-size: 1.15rem; }
-.remote-action .btn[aria-disabled] { background: #53647c; }
-.remote-info { display: grid; grid-template-columns: 1fr 1.35fr; gap: 2rem; border-top: 1px solid #d8dfea; padding: 1.1rem 0 1.5rem; }
-.remote-info h2 { margin: 0 0 .5rem; font-size: clamp(1.45rem, 2.2vw, 1.8rem); }
-.remote-info ul { padding-left: 1.3rem; margin: 0; font-size: 1.15rem; line-height: 1.65; }
-.remote-info .tech-faq { margin: 0; }
-.remote-info details { padding: 0; }
-.remote-info summary { padding: .65rem 0; min-height: 44px; }
-.remote-info details p { margin: 0 0 .8rem; }
-@media (max-width: 700px) {
-  .remote-info { grid-template-columns: 1fr; gap: 1rem; }
-  .remote-action { align-items: stretch; flex-direction: column; }
-  .remote-action .btn { text-align: center; }
-}
+.remote main { min-height: 0; padding-block: 0; }
+.remote .hybrid-hero .btn[aria-disabled] { background: #53647c; }
+.remote-examples ul { margin: 0; padding-inline-start: 1.35rem; font-size: 1.125rem; line-height: 1.6; }
+.remote-examples li + li { margin-top: .25rem; }
+.remote-examples p { margin: .8rem 0 0; font-size: 1.125rem; }
+.remote .tech-faq summary { min-height: 44px; }
