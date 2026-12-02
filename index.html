@@ -7,20 +7,34 @@
 $robots
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/visit.css"><link rel="stylesheet" href="/remote.css">
 <script defer src="/tech-support.js"></script>
-</head><body class="remote"><!-- site-header --><!-- site-mobile-header -->
+</head><body class="menu remote"><!-- site-header --><!-- site-mobile-header -->
 <main>
-<a class="local-link" href="/local">Looking for in-home help? View local services →</a>
-<section class="offer">
-<div class="byline"><img src="/assets/kyle-stephens.png" width="52" height="52" alt=""><div><strong>Kyle Stephens</strong><br>Remote Computer Help</div></div>
-<h1>Computer trouble holding up your work?</h1>
-<p>I’m Kyle, the owner of Service Boost. I help freelancers, consultants, and solo business owners get their email, files, and everyday apps working again over a video call.</p>
-<p><strong>$$149 for one issue. No card required to book.</strong></p>
-<a class="primary" $remote_action>Tell me what’s not working</a>
-$status
-</section>
-<div class="details">
-<section><h2>What I can help with</h2><ul><li>Outlook stopped syncing.</li><li>A shared file won’t open or update.</li><li>Your mic or camera isn’t working before a client call.</li></ul></section>
-<section><h2>How it works</h2><p>Tell me what’s happening. I’ll confirm whether I can help remotely, then we’ll meet by video.</p><p>You pay after the session if we reach the outcome we agreed on, or if I give you a specific diagnosis and a next step we agree is useful. If troubleshooting is inconclusive, there’s no charge.</p></section>
-</div>
-<section class="scope-note"><h2>Outside the scope of remote help</h2><p>Hardware failures, computers that won’t start, data recovery, and employer-managed devices that need their own IT team.</p></section>
-</main><footer>Service Boost · Walnut Creek, California. <a href="mailto:kyle@serviceboost.co">kyle@serviceboost.co</a></footer></body></html>
+  <section class="hybrid-hero"><div>
+    <h1>Computer trouble <span>holding up your work?</span></h1>
+    <p>I’m Kyle, the owner of Service Boost. I help freelancers, consultants, and solo business owners get their email, files, and everyday apps working again over a video call.</p>
+    <p><strong>$$149 for one issue. No card required to book.</strong></p>
+    <div class="remote-actions">
+      <a class="btn" $remote_action>Tell me what’s not working</a>
+      <a href="/local">Looking for in-home help? View local services →</a>
+    </div>
+    $status
+  </div></section>
+  <section aria-labelledby="examples">
+    <div class="bar"><h2 id="examples">What I can help with</h2></div>
+    <ul class="remote-examples">
+      <li><img class="icon" src="/assets/icons/message-circle.svg" alt="">Outlook stopped syncing.</li>
+      <li><img class="icon" src="/assets/icons/file-text.svg" alt="">A shared file won’t open or update.</li>
+      <li><img class="icon" src="/assets/icons/device-laptop.svg" alt="">Your mic or camera isn’t working before a client call.</li>
+    </ul>
+  </section>
+  <section class="founder"><img src="/assets/kyle-stephens.png" alt="Kyle Stephens"><div>
+    <h2>How we’ll work together</h2><p>Tell me what’s happening. I’ll confirm whether I can help remotely, then we’ll meet by video.</p>
+  </div></section>
+  <section class="tech-faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Frequently asked questions</h2>
+    <details open><summary>When do I pay?</summary><p>You pay after the session if we reach the outcome we agreed on, or if I give you a specific diagnosis and a next step we agree is useful. If troubleshooting is inconclusive, there’s no charge.</p></details>
+    <details><summary>What falls outside remote help?</summary><p>Hardware failures, computers that won’t start, data recovery, and employer-managed devices that need their own IT team.</p></details>
+  </section>
+</main>
+<footer class="site-footer"><p>Service Boost · Walnut Creek, California.</p><a href="mailto:kyle@serviceboost.co">kyle@serviceboost.co</a></footer>
+</body></html>

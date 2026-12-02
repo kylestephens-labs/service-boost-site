@@ -43,7 +43,7 @@ class SiteContracts(unittest.TestCase):
         env = {**os.environ, 'VERCEL_ENV': 'production'}
         subprocess.run(build, env=env, check=True)
         nodes = Page('index.html').nodes
-        self.assertEqual([a['href'] for tag, a in nodes if a.get('class') == 'primary'],
+        self.assertEqual([a['href'] for tag, a in nodes if a.get('class') == 'btn'],
                          ['/schedule?service=remote-issue'])
         redirects = json.loads((ROOT / 'vercel.json').read_text())['redirects']
         self.assertIn({'source': '/remote-tech-help', 'destination': '/', 'permanent': True}, redirects)
