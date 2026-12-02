@@ -113,6 +113,7 @@ function showReceipt(requestCancel = false) {
   el('outcome').textContent=({pending:'Preparing your Google Meet appointment',confirmed:'Appointment confirmed',cancelling:'Cancelling your appointment',cancelled:'Appointment cancelled'})[current.status];
   el('delivery').textContent=current.active?'Keep this page link to manage your appointment.':'The time is available again.';
 
+  if(current.active && item.id==='remote-issue')el('delivery').textContent='Join via Google Meet in your calendar invitation. Kyle checks remote fit before the call.';
   if(!current.delivered) el('delivery').textContent='Your request is saved. Confirmation delivery is pending.';
   if (confirming) el('outcome').textContent='Cancel this appointment?';
   el('delivery').hidden=confirming;
@@ -184,8 +185,10 @@ async function load() {
   month ??=new Date(dateKey(current?.start || Date.now()).slice(0,7)+'-01T12:00:00Z');
   if(!current)await readMonth();
   const remote=item.kind==='remote';
+  const oneIssue=item.id==='remote-issue';
+  document.body.classList.toggle('remote-issue',oneIssue);
   el('service').textContent=item.name;el('mode').textContent=remote?'Remote Tech Help · Google Meet':'In-home service';
-  el('price').textContent='$'+item.price+(remote?' · Up to 60 minutes':'')+' · Pay after '+(remote?'the session':'your visit');
+  el('price').textContent='$'+item.price+(remote?' · Up to 60 minutes':'')+(oneIssue?'':' · Pay after '+(remote?'the session':'your visit'));
   el('terms').textContent=remote ? item.terms.split('Pay after the session. ').at(-1) : item.terms;
   el('policy').textContent=remote && ['remote-fix','remote-improve'].includes(item.id)
     ? (item.id==='remote-fix'?'No charge if I can’t fix it or explain the issue and give you a clear next step.':'No charge if I can’t make the agreed improvement or give you a useful plan.')
@@ -195,7 +198,10 @@ async function load() {
   el('limits').textContent=[item.included?.replaceAll('|',', '),item.exclusions,item.prep,item.cities].filter(Boolean).join(' ');
   el('when').textContent=remote?'Choose a date and time':'Choose an arrival time';
   el('question').textContent=item.id==='remote-issue'?'What’s not working?':remote?'What would you like help fixing or improving?':'Anything else Kyle should know? (optional)';
-  el('local').hidden=remote;el('guests').hidden=!remote;
+  el('charge-rule').textContent=oneIssue ? item.terms : '';
+  el('charge-rule').hidden=!oneIssue;
+  el('local').hidden=remote;el('guests').hidden=!remote || oneIssue;
+  el('intake').elements.guests.disabled=oneIssue;
   for(const input of el('local').querySelectorAll('input')) input.required=!remote;
   el('intake').elements.notes.required=remote;
   if(current)showReceipt(initialAction === 'cancel');else showCalendar();

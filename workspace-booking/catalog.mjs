@@ -21,7 +21,7 @@ records.push(...[
     "kind": "remote",
     "name": "Remote Computer Help",
     "price": 149,
-    "terms": "I’ll confirm the issue is a fit for remote help before we meet by video. Pay after the session for the agreed outcome, or for a specific diagnosis and actionable next step we agree is useful. No charge for inconclusive troubleshooting. I’ll ask before sharing your screen or using temporary access."
+    "terms": "Pay after the call if we reach the agreed outcome, or if we identify the problem and agree on a useful next step. No charge if we can’t tell what’s wrong."
   },
   {
     "id": "remote-fix",
