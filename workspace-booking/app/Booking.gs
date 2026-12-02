@@ -190,6 +190,7 @@ function reserve(id,start,input,key) {
     let r=readReservation_(cfg,reservationId);
     if(r && r.digest!==digest)throw Error('Request changed. Choose a time again.');
     if(!r){
+      if (['remote-help','remote-fix','remote-improve'].includes(id)) throw Error('This offer has changed. Open the Remote Computer Help page to book at the current price.');
       limitNewRequests_(cfg,d.email);
       const slot=openings_(cfg,item,start,start+1).find(s=>s.start===start);
       if(!slot)throw Error('That time is unavailable. Please choose another.');

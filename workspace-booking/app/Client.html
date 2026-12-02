@@ -271,6 +271,14 @@ function updateCategoryLink(id) {
 }
 function openLocation(loc){
   service=loc.parameter.service;token=loc.hash;initialAction=loc.parameter.action;
+  if (!token && ['remote-help','remote-fix','remote-improve'].includes(service)) {
+    service='remote-issue';
+    if (window.SERVICE_BOOST_WORKSPACE_BOOKING) {
+      const url=new URL(location.href);
+      url.searchParams.set('service',service);
+      history.replaceState(history.state,'',url);
+    }
+  }
   updateCategoryLink(service);
   if(token.startsWith('shared.')){
     const id=token.slice(7);
