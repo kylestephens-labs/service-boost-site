@@ -247,11 +247,16 @@ el('confirmCancel').onclick=async()=>{
   finally { el('keep').disabled=el('confirmCancel').disabled=false; }
 };
 async function openBooking() {
+  const status = document.createElement('p');
+  status.setAttribute('role', 'status');
+  status.textContent = token ? 'Loading your appointment…' : 'Loading available dates and times…';
+  el('error').before(status);
   try {
     await load();
     if(current?.active && initialAction==='move')await el('move').onclick();
     initialAction='';
   } catch(e){el('error').textContent=e.message;}
+  finally { status.remove(); }
 }
 function updateCategoryLink(id) {
   const categories = [
